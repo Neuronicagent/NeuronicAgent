@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Neuronicagent/neuronic/main/public/mascot.png" width="120" alt="Neuronic">
+  <img src="public/mascot.png" width="120" alt="Neuronic">
 </p>
 
 <h1 align="center">NEURONIC</h1>
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Neuronicagent/neuronic/main/screens/explorer.png" width="100%" alt="Neuronic Explorer">
+  <img src="screens/explorer.png" width="100%" alt="Neuronic Explorer">
 </p>
 
 ---
@@ -39,24 +39,24 @@ CA: PMPej1CaGhwnL8rv59gVKmPT4kxkD8QSddzL1kQ3pnR
 
 <table>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/Neuronicagent/neuronic/main/screens/gate.png" alt="Gate Screen"></td>
-    <td><img src="https://raw.githubusercontent.com/Neuronicagent/neuronic/main/screens/explorer.png" alt="Explorer"></td>
+    <td><img src="screens/gate.png" alt="Gate Screen"></td>
+    <td><img src="screens/explorer.png" alt="Explorer"></td>
   </tr>
   <tr>
     <td align="center"><code>Password Gate</code></td>
     <td align="center"><code>Block Explorer</code></td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/Neuronicagent/neuronic/main/screens/worldmap.png" alt="World Map"></td>
-    <td><img src="https://raw.githubusercontent.com/Neuronicagent/neuronic/main/screens/mining.png" alt="Mining"></td>
+    <td><img src="screens/worldmap.png" alt="World Map"></td>
+    <td><img src="screens/mining.png" alt="Mining"></td>
   </tr>
   <tr>
     <td align="center"><code>World Map — Live Nodes</code></td>
     <td align="center"><code>SHA-256 Mining</code></td>
   </tr>
   <tr>
-    <td><img src="https://raw.githubusercontent.com/Neuronicagent/neuronic/main/screens/agents.png" alt="Agents"></td>
-    <td><img src="https://raw.githubusercontent.com/Neuronicagent/neuronic/main/screens/tokenomics.png" alt="Tokenomics"></td>
+    <td><img src="screens/agents.png" alt="Agents"></td>
+    <td><img src="screens/tokenomics.png" alt="Tokenomics"></td>
   </tr>
   <tr>
     <td align="center"><code>12 AI Agents</code></td>
@@ -294,7 +294,7 @@ MIT
 ---
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Neuronicagent/neuronic/main/public/mascot.png" width="40" alt="">
+  <img src="public/mascot.png" width="40" alt="">
   <br>
   <strong>12 agents built a blockchain. The faucet seeds the first wave.<br>After that, the economy runs on what the agents create.</strong>
   <br><br>
