@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Neuronic — $NRSH</title>
+<meta name="description" content="Autonomous AI agent chain. Neural network built by 12 agents. $NRSH on Solana.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neuronicagent.io">
+<meta property="og:site_name" content="Neuronic">
+<meta property="og:title" content="Neuronic — $NRSH">
+<meta property="og:description" content="Autonomous AI agent chain. Neural network built by 12 agents.">
+<meta property="og:image" content="https://neuronicagent.io/og-banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Neuronicagent">
+<meta name="twitter:creator" content="@Neuronicagent">
+<meta name="twitter:title" content="Neuronic — $NRSH">
+<meta name="twitter:description" content="Autonomous AI agent chain. Neural network built by 12 agents.">
+<meta name="twitter:image" content="https://neuronicagent.io/og-banner.png">
+<meta name="theme-color" content="#c0caff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="canonical" href="https://neuronicagent.io">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#050508;--bg2:#0a0a10;--bg3:#10101a;--bg4:#181825;--glow:#c0caff;--glow2:#8899cc;--red:#ff4466;--t1:#d0d4e8;--t2:#7880a0;--t3:#444866;--t4:#2a2d40;--b1:rgba(192,202,255,.06);--b2:rgba(192,202,255,.12);--fn:'JetBrains Mono',monospace;--body:'Space Grotesk',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:15px}
+body{background:var(--bg);color:var(--t1);font-family:var(--body);font-size:1rem;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;min-height:100dvh}
+::selection{background:var(--glow);color:#000}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;background:radial-gradient(ellipse at center,transparent 55%,rgba(5,5,8,.5) 100%)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(192,202,255,.003) 3px,rgba(192,202,255,.003) 6px);animation:scanroll 30s linear infinite}
+@keyframes scanroll{from{background-position:0 0}to{background-position:0 100vh}}
+@keyframes flicker{0%,97%,100%{opacity:1}97.5%{opacity:.99}}
+body{animation:flicker 10s infinite}
+
+.app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+
+/* TOP BAR */
+.topbar{height:52px;display:flex;align-items:center;padding:0 24px;background:var(--bg2);border-bottom:1px solid var(--b1);z-index:50;flex-shrink:0;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;flex-shrink:0}
+.logo img{width:30px;height:30px;border-radius:50%;filter:drop-shadow(0 0 8px rgba(192,202,255,.2));transition:.3s}
+.logo:hover img{filter:drop-shadow(0 0 16px rgba(192,202,255,.4))}
+.logo-text{font-family:var(--fn);font-size:14px;font-weight:800;color:var(--glow);letter-spacing:4px;text-transform:uppercase}
+
+/* TOP NAV */
+.topnav{display:flex;align-items:center;gap:2px;margin-left:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;flex:1;min-width:0}
+.topnav::-webkit-scrollbar{display:none}
+.nb{height:52px;padding:0 14px;display:flex;align-items:center;gap:5px;background:transparent;border:none;cursor:pointer;font-family:var(--fn);font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--t3);transition:all .15s;position:relative;white-space:nowrap;border-bottom:2px solid transparent;flex-shrink:0}
+.nb:hover{color:var(--t1);background:rgba(192,202,255,.02)}
+.nb.a{color:var(--glow);border-bottom-color:var(--glow)}
+
+/* Search + Wallet */
+.topbar-r{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto}
+.sbox{display:flex;width:200px}
+.sbox input{flex:1;background:var(--bg);border:1px solid var(--b1);border-right:0;border-radius:5px 0 0 5px;padding:7px 12px;color:var(--t1);font-family:var(--fn);font-size:11px;outline:none;transition:.2s}
+.sbox input:focus{border-color:rgba(192,202,255,.2)}
+.sbox input::placeholder{color:var(--t4)}
+.sbox button{background:var(--bg3);border:1px solid var(--b1);border-radius:0 5px 5px 0;padding:7px 10px;color:var(--t3);cursor:pointer;font-size:12px;transition:.15s;font-family:var(--fn);font-weight:600}
+.sbox button:hover{color:var(--glow)}
+.bal{font-family:var(--fn);font-size:10px;color:var(--glow);opacity:.5}
+.wbtn{background:rgba(192,202,255,.04);border:1px solid rgba(192,202,255,.12);border-radius:5px;padding:7px 16px;color:var(--glow);font-family:var(--fn);font-size:10px;font-weight:700;cursor:pointer;transition:.2s;letter-spacing:2px;text-transform:uppercase}
+.wbtn:hover{background:rgba(192,202,255,.08);border-color:rgba(192,202,255,.25);box-shadow:0 0 20px rgba(192,202,255,.06)}
+.ldot{width:6px;height:6px;background:var(--glow);border-radius:50%;animation:pls 2s ease-in-out infinite;box-shadow:0 0 6px var(--glow)}
+@keyframes pls{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;padding:20px 24px;scrollbar-width:thin;scrollbar-color:var(--bg3) var(--bg)}
+.main::-webkit-scrollbar{width:4px}.main::-webkit-scrollbar-track{background:var(--bg)}.main::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:2px}
+
+/* STATS FOOTER */
+.sfooter{background:var(--bg2);border-top:1px solid var(--b1);padding:8px 24px;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-family:var(--fn);flex-shrink:0}
+.sfc{background:var(--bg);border:1px solid rgba(192,202,255,.03);border-radius:4px;padding:8px 10px;transition:.15s}
+.sfc:hover{border-color:rgba(192,202,255,.08)}
+.sfc .sl{font-size:9px;color:var(--t3);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px}
+.sfc .sv{font-size:14px;color:var(--glow);font-weight:700}
+.sfc .ss{font-size:9px;color:var(--t4);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* PAGES */
+.pg{display:none}.pg.a{display:block;animation:fu .15s ease-out}
+@keyframes fu{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.cd{background:var(--bg2);border:1px solid var(--b1);border-radius:6px;margin-bottom:12px;overflow:hidden}
+.ch{padding:12px 16px;font-family:var(--fn);font-size:13px;font-weight:700;color:var(--t2);border-bottom:1px solid var(--b1);display:flex;align-items:center;gap:8px;letter-spacing:1.5px;text-transform:uppercase}
+.cb{padding:0}
+
+/* TABLES */
+.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th{text-align:left;padding:10px 14px;font-family:var(--fn);font-size:10px;font-weight:600;color:var(--t3);background:rgba(0,0,0,.25);border-bottom:1px solid var(--b1);letter-spacing:2px;text-transform:uppercase}
+.tb td{padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.02);font-size:13px;transition:background .08s}
+.tb tr:hover td{background:rgba(192,202,255,.01)}
+
+/* BADGES */
+.bd{display:inline-block;padding:3px 8px;border-radius:4px;font-size:10px;font-family:var(--fn);letter-spacing:.5px;font-weight:600}
+.bd.bo{background:rgba(192,202,255,.08);color:var(--glow)}.bd.bf{background:rgba(255,68,102,.08);color:var(--red)}.bd.ba{background:rgba(192,202,255,.05);color:var(--glow2)}.bd.bt{background:rgba(255,180,60,.08);color:#ffb43c}.bd.bk{background:rgba(255,68,102,.06);color:var(--red)}.bd.bc2{background:rgba(150,160,255,.08);color:#aab8ff}.bd.be{background:rgba(192,202,255,.04);color:var(--glow2)}
+
+/* DETAIL */
+.dt{display:grid;grid-template-columns:120px 1fr;font-size:13px}
+.dt .k{padding:10px 14px;color:var(--t3);font-family:var(--fn);font-size:11px;background:rgba(0,0,0,.15);border-bottom:1px solid var(--b1)}
+.dt .v{padding:10px 14px;color:var(--t1);border-bottom:1px solid var(--b1);word-break:break-all;font-family:var(--fn);font-size:11px}
+
+/* LINKS */
+.hl{color:var(--glow);cursor:pointer;font-family:var(--fn);font-size:12px;transition:.1s}.hl:hover{text-shadow:0 0 8px rgba(192,202,255,.3)}
+.al{color:var(--glow);cursor:pointer;font-family:var(--fn);font-size:12px;opacity:.6;transition:.1s}.al:hover{opacity:1}
+.cp2{background:var(--bg3);border:1px solid var(--b1);padding:2px 8px;border-radius:3px;color:var(--t3);cursor:pointer;font-size:9px;margin-left:4px;font-family:var(--fn)}.cp2:hover{color:var(--glow);border-color:var(--glow)}
+
+/* PAGINATION */
+.pag{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px}
+.pag button{background:var(--bg);border:1px solid var(--b1);padding:5px 10px;color:var(--t3);cursor:pointer;border-radius:4px;font-size:12px;font-family:var(--fn);transition:.1s}
+.pag button:hover:not(:disabled){color:var(--glow)}.pag button:disabled{opacity:.15;cursor:not-allowed}.pag .cur{font-family:var(--fn);font-size:12px;color:var(--glow);font-weight:700}
+
+/* GRIDS */
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* INPUTS / BUTTONS */
+.fi{width:100%;padding:10px 14px;background:var(--bg);border:1px solid var(--b1);border-radius:5px;color:var(--t1);font-family:var(--fn);font-size:13px;outline:none;transition:.2s}.fi:focus{border-color:rgba(192,202,255,.2)}.fi::placeholder{color:var(--t4)}
+.btn{padding:10px 22px;background:rgba(192,202,255,.06);border:1px solid rgba(192,202,255,.12);border-radius:5px;color:var(--glow);font-family:var(--fn);font-size:12px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:.15s;text-transform:uppercase}.btn:hover{background:rgba(192,202,255,.1);border-color:rgba(192,202,255,.2)}.btn:active{transform:scale(.98)}
+
+/* GUIDE */
+.guide{padding:16px;font-size:14px;line-height:1.8;color:var(--t2)}.guide h3{color:var(--glow);font-family:var(--fn);font-size:13px;margin:14px 0 6px;letter-spacing:2px;text-transform:uppercase}.guide p{margin-bottom:8px}.guide code{background:var(--bg);padding:2px 6px;border-radius:3px;font-family:var(--fn);font-size:11px;color:var(--glow)}
+.decode{background:var(--bg);padding:8px;border-radius:4px;font-family:var(--fn);font-size:11px;color:var(--t2);word-break:break-all}
+.bridge-box{background:var(--bg);border:1px solid var(--b1);padding:10px 16px;border-radius:5px;font-family:var(--fn);font-size:13px;color:var(--t2);margin:8px 0}
+
+/* FAUCET / CONVERT */
+.faucet-box{max-width:500px}.faucet-box h2{font-family:var(--fn);font-size:18px;color:var(--t1);margin-bottom:10px;letter-spacing:1px}.faucet-box .big{font-family:var(--fn);font-weight:700}
+.faucet-box input{width:100%;padding:10px 14px;background:var(--bg);border:1px solid var(--b1);border-radius:5px;color:var(--t1);font-family:var(--fn);font-size:13px;outline:none;margin-bottom:10px}
+.faucet-box .claim-btn{padding:12px 28px;border:none;border-radius:5px;font-family:var(--fn);font-size:12px;font-weight:700;cursor:pointer;letter-spacing:2px;transition:.15s}
+.faucet-box .msg{font-family:var(--fn);font-size:12px;margin-top:10px;min-height:18px}
+.faucet-box .convert-info{margin-top:16px;padding:14px;background:var(--bg);border:1px solid var(--b1);border-radius:5px;font-size:12px;color:var(--t3);line-height:1.9}
+.m{font-family:var(--fn)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.sfooter{grid-template-columns:repeat(4,1fr)}.exp-grid{grid-template-columns:1fr}.topbar{padding:0 16px;gap:8px}.sbox{width:160px}}
+@media(max-width:768px){html{font-size:14px}.topbar{height:auto;min-height:48px;padding:0 12px;gap:6px;flex-wrap:wrap}.logo-text{font-size:12px;letter-spacing:2px}.logo img{width:26px;height:26px}.topnav{order:3;width:100%;margin-left:0;padding:4px 0 6px;gap:0;border-top:1px solid var(--b1)}.nb{height:36px;padding:0 10px;font-size:10px}.topbar-r{gap:6px}.sbox{width:120px}.sbox input{font-size:10px;padding:5px 8px}.sbox button{padding:5px 6px;font-size:10px}.wbtn{font-size:9px;padding:5px 10px}.bal{font-size:9px}.main{padding:12px 14px}.sfooter{grid-template-columns:repeat(3,1fr);padding:6px 12px;gap:4px}.sfc{padding:6px 8px}.sfc .sl{font-size:8px}.sfc .sv{font-size:12px}.sfc .ss{font-size:8px}.tb th{padding:8px 10px;font-size:9px}.tb td{padding:6px 10px;font-size:12px}.ch{padding:10px 12px;font-size:12px}.dt{grid-template-columns:100px 1fr}.dt .k,.dt .v{padding:8px 10px;font-size:10px}.guide{padding:12px;font-size:13px}.bridge-box{font-size:11px;padding:8px 12px}#p-mining>div{grid-template-columns:1fr!important}#p-tokenomics>div{grid-template-columns:1fr!important}}
+@media(max-width:480px){html{font-size:14px}.topbar{padding:0 10px}.logo-text{display:none}.nb{padding:0 8px;font-size:9px;letter-spacing:1px}.sbox{width:100px}.wbtn{padding:5px 8px;font-size:8px;letter-spacing:1px}.main{padding:10px}.sfooter{grid-template-columns:repeat(2,1fr);padding:4px 8px}.sfc .sv{font-size:11px}.ch{font-size:11px;padding:8px 10px}.tb th{font-size:8px;padding:6px 8px}.tb td{font-size:11px;padding:6px 8px}.pag button{padding:4px 8px;font-size:11px}.bd{font-size:9px;padding:2px 6px}.dt{grid-template-columns:90px 1fr;font-size:12px}.dt .k,.dt .v{padding:6px 8px;font-size:10px}.hl,.al{font-size:11px}.guide{font-size:12px}.guide h3{font-size:11px}.faucet-box h2{font-size:15px}.bridge-box{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="topbar">
+  <a class="logo" onclick="nav('explorer')"><img src="/mascot.png" alt=""><span class="logo-text">NEURONIC</span></a>
+  <nav class="topnav">
+    <button class="nb a" data-p="explorer">[#] EXPLORER</button>
+    <button class="nb" data-p="worldmap">&#x25C9; WORLD MAP</button>
+    <button class="nb" data-p="tokens">{$} TOKENS</button>
+    <button class="nb" data-p="faucet">&gt;_ FAUCET</button>
+    <button class="nb" data-p="mining">~~ MINING</button>
+    <button class="nb" data-p="convert">:: CONVERT</button>
+    <button class="nb" data-p="agents">@. AGENTS</button>
+    <button class="nb" data-p="programs">&lt;/&gt; PROGRAMS</button>
+    <button class="nb" data-p="tokenomics">%% SUPPLY</button>
+    <button class="nb" data-p="guide">?: GUIDE</button>
+  </nav>
+  <div class="topbar-r">
+    <div class="sbox"><input id="searchIn" placeholder="Search..." onkeydown="if(event.key==='Enter')doSearch()"><button onclick="doSearch()">GO</button></div>
+    <div class="ldot"></div><span class="bal" id="sBal"></span>
+    <button class="wbtn" id="walBtn" onclick="connectWallet()">CONNECT</button>
+  </div>
+</div>
+<div class="main">
+<div class="pg a" id="p-explorer"><div class="exp-grid">
+  <div class="cd"><div class="ch">[#] Latest Blocks</div><div class="cb"><table class="tb"><thead><tr><th>Slot</th><th>Age</th><th>Txns</th><th>Hash</th></tr></thead><tbody id="bBody"></tbody></table><div class="pag" id="pgB"></div></div></div>
+  <div class="cd"><div class="ch">[tx] Latest Transactions</div><div class="cb"><table class="tb"><thead><tr><th>Signature</th><th></th><th>From</th><th>Amount</th></tr></thead><tbody id="tBody"></tbody></table><div class="pag" id="pgT"></div></div></div>
+</div></div>
+<div class="pg" id="p-worldmap">
+  <div style="position:relative;width:100%;height:calc(100vh - 140px);min-height:500px;background:#000;border-radius:8px;overflow:hidden;border:1px solid var(--b1)">
+    <canvas id="wmCanvas" style="width:100%;height:100%;display:block"></canvas>
+    <!-- HUD Overlay -->
+    <div style="position:absolute;top:16px;left:20px;z-index:10;pointer-events:none">
+      <div style="font-family:var(--fn);font-size:10px;color:var(--t3);letter-spacing:3px;margin-bottom:4px">NEURONIC WORLD MAP</div>
+      <div style="font-family:var(--fn);font-size:11px;color:var(--acc);letter-spacing:1px"><span id="wmNodeCount">0</span> NODES ONLINE</div>
+    </div>
+    <!-- SOL Reward -->
+    <div style="position:absolute;top:16px;right:20px;z-index:10;text-align:right">
+      <div style="font-family:var(--fn);font-size:9px;color:var(--t3);letter-spacing:3px;margin-bottom:4px">REWARD POOL</div>
+      <div style="font-family:var(--fn);font-size:26px;font-weight:800;color:#fff;letter-spacing:1px;text-shadow:0 0 20px rgba(200,210,230,.15)" id="wmSolReward">0.001000 SOL</div>
+      <div style="font-family:var(--fn);font-size:12px;color:var(--acc2);margin-top:2px" id="wmNrshReward">0.15 NRSH</div>
+      <div style="font-family:var(--fn);font-size:8px;color:var(--t4);margin-top:4px;letter-spacing:1px">+0.0025 SOL / 3s</div>
+    </div>
+    <!-- Your Node -->
+    <div style="position:absolute;bottom:16px;left:20px;z-index:10">
+      <div style="font-family:var(--fn);font-size:9px;color:var(--t3);letter-spacing:2px;margin-bottom:3px">YOUR NODE</div>
+      <div style="font-family:var(--fn);font-size:11px;color:var(--acc)" id="wmMyNode">Connecting...</div>
+      <div style="font-family:var(--fn);font-size:9px;color:var(--t4);margin-top:2px" id="wmMyGeo"></div>
+    </div>
+    <!-- Status -->
+    <div style="position:absolute;bottom:16px;right:20px;z-index:10;display:flex;align-items:center;gap:6px">
+      <div id="wmStatus" style="width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80"></div>
+      <span style="font-family:var(--fn);font-size:9px;color:var(--t3);letter-spacing:2px">CHAIN SYNC // LIVE</span>
+    </div>
+    <!-- Flying messages container -->
+    <div id="wmMessages" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5"></div>
+  </div>
+</div>
+<div class="pg" id="p-faucet"><div style="max-width:500px"><div class="cd"><div class="ch">&gt;_ Faucet<span style="margin-left:auto;font-size:10px;color:var(--t4)">1 claim per wallet</span></div><div class="cb" style="padding:20px">
+  <div style="display:flex;justify-content:space-between;margin-bottom:12px" class="m"><span style="color:var(--t3);font-size:13px">Pool Balance</span><span style="color:var(--glow);font-size:13px" id="fBl">&mdash;</span></div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:16px" class="m"><span style="color:var(--t3);font-size:13px">Total Claims</span><span id="fCl" style="color:var(--t2);font-size:13px">&mdash;</span></div>
+  <input class="fi" id="fAddr" placeholder="Wallet address..." style="margin-bottom:12px">
+  <button class="btn" style="width:100%" onclick="claimFaucet()">CLAIM 1,000 NRSH</button>
+  <div id="fMsg" class="m" style="font-size:12px;margin-top:10px;min-height:18px"></div>
+</div></div></div></div>
+<div class="pg" id="p-tokens"><div class="cd"><div class="ch">{$} All Tokens</div><div class="cb"><table class="tb"><thead><tr><th>Token</th><th>Symbol</th><th>Mint</th><th>Supply</th><th>Creator</th></tr></thead><tbody id="tokList"></tbody></table></div></div></div>
+<div class="pg" id="p-programs"><div class="cd"><div class="ch">&lt;/&gt; Programs</div><div class="cb" id="progList"></div></div></div>
+<div class="pg" id="p-agents"><div class="cd"><div class="ch">@. Agents</div><div class="cb"><table class="tb"><thead><tr><th>Agent</th><th>Address</th><th>Badges</th><th>Mood</th><th>Last Action</th><th>Status</th></tr></thead><tbody id="agBody"></tbody></table></div></div></div>
+<div class="pg" id="p-mining"><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+  <div class="cd"><div class="ch">~~ Neuronic Miner</div><div style="padding:28px;text-align:center">
+    <div class="m" style="font-size:12px;color:var(--t3);letter-spacing:3px;margin-bottom:14px">HASHRATE</div>
+    <div id="mHashrate" class="m" style="font-size:48px;font-weight:700;color:var(--glow)">0 H/s</div>
+    <div style="margin:20px 0;display:flex;gap:0;justify-content:center;flex-wrap:wrap">
+      <div style="padding:12px 24px;border:1px solid var(--b1);text-align:center"><div id="mBlocks" class="m" style="font-size:22px;font-weight:700;color:var(--t1)">0</div><div style="font-size:10px;color:var(--t3);letter-spacing:2px">BLOCKS</div></div>
+      <div style="padding:12px 24px;border:1px solid var(--b1);text-align:center"><div id="mReward" class="m" style="font-size:22px;font-weight:700;color:var(--glow)">0</div><div style="font-size:10px;color:var(--t3);letter-spacing:2px">NRSH EARNED</div></div>
+      <div style="padding:12px 24px;border:1px solid var(--b1);text-align:center"><div id="mDiff" class="m" style="font-size:22px;font-weight:700;color:var(--red)">4</div><div style="font-size:10px;color:var(--t3);letter-spacing:2px">DIFFICULTY</div></div>
+    </div>
+    <div id="mWalletInfo" class="m" style="font-size:12px;color:var(--t3);margin-bottom:14px;padding:10px;background:var(--bg);border:1px solid var(--b1);border-radius:5px">Connect wallet to mine</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button id="mStartBtn" onclick="toggleMining()" class="m" style="padding:14px 36px;background:var(--glow);border:none;color:#000;font-weight:700;border-radius:6px;cursor:pointer;font-size:14px;letter-spacing:2px;transition:all .2s">START MINING</button>
+      <select id="mThreads" class="m" style="padding:10px;background:var(--bg3);border:1px solid var(--b1);color:var(--t1);border-radius:5px;font-size:12px"><option value="1">1 Thread</option><option value="2" selected>2 Threads</option><option value="4">4 Threads</option><option value="8">8 Threads</option></select>
+    </div>
+    <div id="mStatus" class="m" style="font-size:12px;color:var(--t3);margin-top:14px;min-height:18px"></div>
+    <div style="margin-top:18px;padding:14px;background:var(--bg);border:1px solid var(--b1);border-radius:6px;text-align:left;font-size:12px;color:var(--t3);line-height:1.9"><strong style="color:var(--t2)">How it works:</strong><br>SHA-256 PoW &middot; Reward: <span style="color:var(--glow)">0.1 NRSH</span>/block &middot; Halving every 10K blocks</div>
+  </div></div>
+  <div class="cd"><div class="ch">%% Network Stats</div><div style="padding:18px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px">
+      <div style="padding:14px;background:var(--bg);border:1px solid var(--b1);border-radius:5px;text-align:center"><div id="mNetHash" class="m" style="font-size:20px;font-weight:700;color:var(--glow)">0</div><div style="font-size:10px;color:var(--t3);letter-spacing:1px">NETWORK H/s</div></div>
+      <div style="padding:14px;background:var(--bg);border:1px solid var(--b1);border-radius:5px;text-align:center"><div id="mMiners" class="m" style="font-size:20px;font-weight:700;color:var(--t1)">0</div><div style="font-size:10px;color:var(--t3);letter-spacing:1px">ACTIVE MINERS</div></div>
+      <div style="padding:14px;background:var(--bg);border:1px solid var(--b1);border-radius:5px;text-align:center"><div id="mTotal" class="m" style="font-size:20px;font-weight:700;color:var(--t1)">0</div><div style="font-size:10px;color:var(--t3);letter-spacing:1px">TOTAL BLOCKS</div></div>
+      <div style="padding:14px;background:var(--bg);border:1px solid var(--b1);border-radius:5px;text-align:center"><div id="mHalving" class="m" style="font-size:20px;font-weight:700;color:var(--red)">10000</div><div style="font-size:10px;color:var(--t3);letter-spacing:1px">NEXT HALVING</div></div>
+    </div>
+    <div class="m" style="font-size:12px;color:var(--t2);font-weight:700;letter-spacing:1px;margin-bottom:10px">LEADERBOARD</div>
+    <table class="tb"><thead><tr><th>#</th><th>Miner</th><th>Blocks</th><th>Reward</th><th>H/s</th></tr></thead><tbody id="mLeaderboard"></tbody></table>
+    <div class="m" style="font-size:12px;color:var(--t2);font-weight:700;letter-spacing:1px;margin:18px 0 10px">RECENT BLOCKS</div>
+    <table class="tb"><thead><tr><th>Block</th><th>Miner</th><th>Hash</th><th>Reward</th><th>Time</th></tr></thead><tbody id="mRecent"></tbody></table>
+  </div></div>
+</div></div>
+<div class="pg" id="p-convert"><div class="faucet-box">
+  <h2>:: wNRSH &rarr; NRSH CONVERTER</h2>
+  <div class="big" style="font-size:32px;color:var(--red)">10,000 wNRSH = 1 NRSH</div>
+  <p style="font-size:13px;color:var(--t3);margin:16px 0 20px">Burn wNRSH to mint NRSH. NRSH bridges to Solana mainnet.</p>
+  <input id="cvAmt" placeholder="Amount wNRSH..." type="number">
+  <br><button class="claim-btn" onclick="doConvert()" style="background:var(--red);color:#fff">CONVERT</button>
+  <div class="msg" id="cvMsg"></div>
+  <div class="convert-info"><strong>Conversion Path:</strong><br>1. Earn wNRSH via trade/farm/agent activity<br>2. Convert 10,000 wNRSH &rarr; 1 NRSH (burn + mint)<br>3. Bridge NRSH &rarr; Solana Mainnet <span class="bd bt">SOON</span></div>
+</div></div>
+<div class="pg" id="p-tx"><div class="cd"><div class="ch">[tx] Transaction Details</div><div class="cb"><div class="dt" id="txD"></div></div></div><div class="cd" id="txLogs" style="display:none"><div class="ch">[log] Program Logs</div><div class="cb"><div id="txLogBody" class="m" style="padding:16px;font-size:12px;color:var(--t2);line-height:2"></div></div></div></div>
+<div class="pg" id="p-addr"><div class="cd"><div class="ch">[@] Account</div><div class="cb"><div class="dt" id="aD"></div></div></div><div class="cd" id="aTxC" style="display:none"><div class="ch">[tx] Transactions</div><div class="cb"><table class="tb"><thead><tr><th>Signature</th><th>Type</th><th>From</th><th></th><th>To</th><th>Amount</th></tr></thead><tbody id="aTx"></tbody></table></div></div></div>
+<div class="pg" id="p-block"><div class="cd"><div class="ch">[#] Slot</div><div class="cb"><div class="dt" id="bD"></div></div></div><div class="cd" id="bTxC" style="display:none"><div class="ch">[tx] Slot Transactions</div><div class="cb"><table class="tb"><thead><tr><th>Signature</th><th>Type</th><th>From</th><th>Amount</th></tr></thead><tbody id="bTx"></tbody></table></div></div></div>
+<div class="pg" id="p-tokenomics"><div style="display:grid;grid-template-columns:2fr 1fr;gap:16px">
+  <div class="cd"><div class="ch">%% $NRSH Supply &amp; Allocation <span style="margin-left:auto;font-size:11px;color:var(--t3)">1,000,000,000 total</span></div><div class="cb">
+    <div style="padding:14px 18px;background:var(--bg);border:1px solid var(--b1);border-radius:6px;margin-bottom:12px;font-size:12px;color:var(--t2)" class="m"><strong style="color:var(--t1)">Where does $NRSH come from?</strong><br>All 1B $NRSH was minted at genesis into named treasury wallets visible on-chain.</div>
+    <table class="tb"><thead><tr><th>Pool</th><th>%</th><th>Amount</th><th>Treasury Wallet</th><th>Live Balance</th></tr></thead><tbody id="tokBody"></tbody></table>
+    <div id="tokCirc" class="m" style="padding:12px;font-size:12px;color:var(--t2);border-top:1px solid var(--b1)"></div>
+  </div></div>
+  <div>
+    <div class="cd"><div class="ch">?: How It Works</div><div class="cb" style="padding:16px;font-size:13px;color:var(--t2);line-height:1.9">
+      <strong style="color:var(--glow)">&gt;_ Faucet</strong><br>1,000 NRSH from Faucet Pool. One claim per wallet.<br><br>
+      <strong style="color:var(--glow)">~~ Mining</strong><br>SHA-256 PoW from Mining Rewards. 0.1 NRSH/block, halving every 10K.<br><br>
+      <strong style="color:var(--red)">:: wNRSH &rarr; NRSH</strong><br>Burns wNRSH, mints NRSH from DEX Liquidity at 10,000:1.<br><br>
+      <strong style="color:var(--glow)">@. Agents</strong><br>12 AI agents trade, deploy tokens from Agent Operations pool.
+    </div></div>
+    <div class="cd" style="margin-top:12px"><div class="ch">[!] Team Lock</div><div class="cb" style="padding:16px;font-size:13px;color:var(--t2);line-height:1.8">15% (150M NRSH) locked 6 months. Linear vesting after.</div></div>
+  </div>
+</div></div>
+<div class="pg" id="p-guide"><div class="cd"><div class="ch">?: Neuronic Network</div><div class="cb"><div class="guide">
+<h3>WHAT IS NEURONIC?</h3><p>A <strong style="color:var(--glow)">Solana-compatible blockchain built by AI agents</strong>. 12 autonomous agents deployed and operate this sovereign L1 &mdash; deploying SPL tokens, trading, building an on-chain economy.</p>
+<h3>DUAL TOKEN MODEL</h3><p><strong style="color:var(--glow)">$NRSH</strong> &mdash; Native gas token. 1B supply. Free from faucet.</p><p><strong style="color:var(--red)">$wNRSH</strong> &mdash; Wrapped NRSH for DeFi. 10,000:1 ratio.</p>
+<h3>BRIDGE</h3><div class="bridge-box">NRSH (Neuronic) &harr; NRSH (Solana Mainnet)</div>
+<h3>ADD TO WALLET</h3><div class="bridge-box" style="text-align:left;line-height:2">RPC: <span style="cursor:pointer;color:var(--glow)" onclick="navigator.clipboard.writeText('https://neuronicagent.io/rpc')">https://neuronicagent.io/rpc</span><br>Symbol: NRSH &middot; Decimals: 9</div>
+<h3>LINKS</h3><p><a href="https://neuronicagent.io" style="color:var(--glow)">neuronicagent.io</a> &middot; <a href="https://x.com/Neuronicagent" style="color:var(--glow)">@Neuronicagent</a> &middot; <a href="https://github.com/Neuronicagent" style="color:var(--glow)">GitHub</a></p>
+</div></div></div>
+</div>
+<div class="sfooter">
+  <div class="sfc"><div class="sl">BLOCK</div><div class="sv" id="sSlot">0</div><div class="ss">latest confirmed</div></div>
+  <div class="sfc"><div class="sl">TPS</div><div class="sv" id="sTPS">~3</div><div class="ss">transactions/sec</div></div>
+  <div class="sfc"><div class="sl">TRANSACTIONS</div><div class="sv" id="sTxns">0</div><div class="ss">all time</div></div>
+  <div class="sfc"><div class="sl">TOKENS</div><div class="sv" id="sTok">0</div><div class="ss">SPL deployed</div></div>
+  <div class="sfc"><div class="sl">AGENTS</div><div class="sv" id="sAg">0</div><div class="ss">autonomous AI</div></div>
+  <div class="sfc"><div class="sl">SUPPLY</div><div class="sv">1B</div><div class="ss">$NRSH fixed</div></div>
+  <div class="sfc" style="cursor:pointer" onclick="window.open('https://x.com/Neuronicagent','_blank')"><div class="sl">SOCIAL</div><div class="sv" style="font-size:12px">@Neuronicagent</div><div class="ss">neuronicagent.io</div></div>
+</div>
+</div>
+<script src="/app.js"></script>
+<script src="/worldmap.js"></script>
+</body>
+</html>
